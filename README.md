@@ -91,7 +91,7 @@ scripts/verify_dataload.sh PRJNA330606 test_data PRJNA330606_Wang_1_sample_metad
 ```
 The above command verifies the provenance of the data loaded with the previous commands (`load_metadata.sh`, `load_rearrangements.sh`), assuming that data is loaded a study at a time as described above. The `verify_dataload.sh` command takes as parameters the Study ID (`PRJNA330606`) of the study to test, the directory in which the study metadata and the rearrangement data is stored (`test_data`), the study metadata file within this directory (`PRJNA330606_Wang_1_sample_metadata.csv`), the file format for the rearrangement files (`mixcr` in this case, but should be one of `mixcr`, `vquest`, or `airr`), a directory (`/tmp`) in which to generate the data provenance report, and the base URL of the service to query.
 
-This will output a summary report checking the data that was loaded into the repository against the data that is returned by querying the AIRR Data Commons API and retrieving that data. The report compares all of information in the metadata file against what is returned from the ADC API to confirm the data was loaded and is returned correctly. In addition, the process compares the number of rearrangements in the rearrangement files against the count returned by the the ADC API as well as the ir_curator_count field in the metadata file (should that column exist). 
+This will output a summary report checking the data that was loaded into the repository against the data that is returned by querying the AIRR Data Commons API and retrieving that data. The report compares all of information in the metadata file against what is returned from the ADC API to confirm the data was loaded and is returned correctly. In addition, the process compares the number of rearrangements in the rearrangement files against the count returned by the ADC API as well as the ir_curator_count field in the metadata file (should that column exist). 
 
 This process should report no errors. If so, the data was loaded and retrieved correctly. Note that this process has a number of restrictions:
 - it works with data that is loaded as iReceptor metadata files only (AIRR Repertoire files are not supported)
@@ -185,7 +185,7 @@ Cell fields:
 cell_id = AAACCTGAGCTTCGCG-1
 adc_annotation_cell_id = AAACCTGAGCTTCGCG-1
 ```
-After the linking is performed, the repository will overwrite the `cell_id` field to have a repository wide unique id while maintainging the originally curated annotation tools cell barcode in the `adc_annotation_cell_id` field as follows:
+After the linking is performed, the repository will overwrite the `cell_id` field to have a repository wide unique id while maintaining the originally curated annotation tools cell barcode in the `adc_annotation_cell_id` field as follows:
 ```
 Rearrangement fields:
 cell_id = 6363d266984ff503b0a95b4e
@@ -220,7 +220,7 @@ nohup scripts/load_rearrangements.sh mixcr my_study_folder/*.txt > progress.log 
 ```
 ### Updating repertoire metadata
 
-Invairably you will need to make a change to the repertoire metadata that you loaded.
+Invariably you will need to make a change to the repertoire metadata that you loaded.
 There is a simple update_metadata script to perform this for you. As with loading the metadata
 you simply tell the script what type of repertoire metadata you are loading (ireceptor or AIRR Repertoire JSON)
 and the file. Because this is updating the repository live, there is an option to run the entire script and report
@@ -255,7 +255,7 @@ MHC and Immune Receptor Genotype data describe which IG/TR alleles (Genotype) an
 Because the Genotype object is fairly complex, it is not possible to load this type of data using the iReceptor Metadata TSV format. If
 you want to add IG/TR/MHC Genotype to a subject/sample it is necessary to specify the Genotype in an AIRR Repertoire JSON file and use
 the iReceptor `update_metadata.sh` script to add this to an existing Repertoire. Assuming the Repertoire metadata for a subject was loaded
-using the iReceptor CSV file `metadata-sample1.csv` and an AIRR Repertoire file with additonal genotype data exists in a file
+using the iReceptor CSV file `metadata-sample1.csv` and an AIRR Repertoire file with additional genotype data exists in a file
 `genotype-sample1.json`, the data can be added to a repository with the commands:
 ```
 scripts/load_metadata.sh ireceptor metadata-sample1.csv
@@ -265,7 +265,7 @@ An example of an iReceptor Repertoire CSV file and an accompanying AIRR Repertoi
 Genotype data curation github repository](https://github.com/sfu-ireceptor/dataloading-curation/tree/production-v4/test/genotype). The main requirement
 to add the genotype correctly is to ensure that the AIRR Repertoire JSON file with the genotype data in it also contains the correct
 `repertoire_id`, `sample_processing_id`, `data_processing_id`, and `data_processing_files` fields for the relevant repertoire. This is required
-so that the data loader can correctly associate the genotype data with correct Repetoire in the repository.
+so that the data loader can correctly associate the genotype data with correct Repertoire in the repository.
 
 ## Backing up the database
 When you've loaded your data, we recommend [backing up the database](doc/database_backup.md) to avoid having to load your data again in case a problem happens.

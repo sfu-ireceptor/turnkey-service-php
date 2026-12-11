@@ -1,5 +1,7 @@
 # Release Notes
 
+## v5.0 (Dec 11, 2026)
+
 ## v4.0 (Dec 7, 2022)
 Official 4.0 release. [More details about iReceptor 4.0](https://ireceptor.org/ireceptor-4).
 
