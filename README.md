@@ -4,8 +4,9 @@ The iReceptor Turnkey is a quick and easy mechanism for researchers to create th
 
 Version | Branch | Status | Last update 
 --- | --- | --- | ---
-**4.0** | [production-v4](https://github.com/sfu-ireceptor/turnkey-service-php/tree/production-v4) | **Recommended.** | Sep 9, 2022 -> [Release Notes](CHANGELOG.md)
-3.1 | [production-v3](https://github.com/sfu-ireceptor/turnkey-service-php/tree/production-v3) | Still maintained. | May 10, 2021 -> [Release Notes](https://github.com/sfu-ireceptor/turnkey-service-php/blob/production-v3/CHANGELOG.md) 
+**5.0** | [production-v5](https://github.com/sfu-ireceptor/turnkey-service-php/tree/production-v5) | **Recommended.** | Dec 11, 2026 -> [Release Notes](CHANGELOG.md)
+4.0 | [production-v4](https://github.com/sfu-ireceptor/turnkey-service-php/tree/production-v4) | Still maintained. | Sep 9, 2022 -> [Release Notes](CHANGELOG.md)
+3.1 | [production-v3](https://github.com/sfu-ireceptor/turnkey-service-php/tree/production-v3) | No longer maintained. | May 10, 2021 -> [Release Notes](https://github.com/sfu-ireceptor/turnkey-service-php/blob/production-v3/CHANGELOG.md) 
 
 
 ## What's in the iReceptor Turnkey?
@@ -26,10 +27,10 @@ These components are packaged as Docker images. The installation script will:
 
 ## Installation
 
-Download the `production-v4` code:
+Download the `production-v5` code:
 
 ```
-git clone --branch production-v4 https://github.com/sfu-ireceptor/turnkey-service-php.git
+git clone --branch production-v5 https://github.com/sfu-ireceptor/turnkey-service-php.git
 ```
 
 Launch the installation script. Note: multiple Docker images will be downloaded from DockerHub. Installation time estimate: 10-30 min.
@@ -296,6 +297,7 @@ repository](doc/database_backup.md) before this step.
 - [Starting and stopping the Turnkey](doc/start_stop_turnkey.md)
 - [Running a production Turnkey](doc/production_db.md)
 - [Updating the turnkey](doc/updating.md)
+- [Upgrading the turnkey from v4 to v5](doc/upgrading_from_v4_to_v5.md)
 - [Upgrading the turnkey from v3 to v4](doc/upgrading_from_v3_to_v4.md)
 - [Customizing the home page](doc/customizing_home_page.md)
 - [Enabling web statistics](doc/web_stats.md)
